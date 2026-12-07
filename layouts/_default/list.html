@@ -4,22 +4,13 @@
 
     {{ with .Description }}
       <p>{{ . }}</p>
-    {{ else }}{{ if .IsSection }}
-      <p>Notes on software, production, tools, and the bits in between.</p>
-    {{ end }}{{ end }}
+    {{ end }}
   </header>
 
   <section class="section-block">
     <div class="post-ledger">
       {{ range .Paginator.Pages }}
-        {{ if eq .Kind "term" }}
-          <a class="topic topic--wide" href="{{ .RelPermalink }}">
-            <span>{{ .Title }}</span>
-            <small>{{ len .Pages }} {{ cond (eq (len .Pages) 1) "note" "notes" }}</small>
-          </a>
-        {{ else }}
-          {{ partial "post-row.html" . }}
-        {{ end }}
+        {{ partial "post-row.html" . }}
       {{ else }}
         <p class="empty-state">Nothing published here yet.</p>
       {{ end }}

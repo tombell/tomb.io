@@ -1,18 +1,22 @@
 {{ define "main" }}
   {{ $notes := where site.RegularPages "Section" "notes" }}
 
-  <section class="hero" aria-labelledby="home-title">
-    <div>
-      <h1 id="home-title">Notes from building software.</h1>
+  <section class="hero" aria-label="Introduction">
+    <p>{{ site.Params.intro }}</p>
 
-      <p>{{ site.Params.intro }}</p>
-    </div>
-
+    {{ if site.Params.lookingForWork }}
+      <p class="work-notice">
+        Currently looking for work — <a href="{{ site.Params.cvURL }}">view my CV (PDF)</a>.
+      </p>
+    {{ end }}
   </section>
 
   <section class="section-block" aria-labelledby="recent-title">
     <div class="section-heading">
-      <h2 id="recent-title">Notes</h2>
+      <h1 id="recent-title">Notes</h1>
+      {{ if gt (len $notes) 6 }}
+        <a class="section-heading__more" href="{{ "/notes/" | relURL }}">All notes</a>
+      {{ end }}
     </div>
 
     <div class="post-ledger post-ledger--home">

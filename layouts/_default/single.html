@@ -19,9 +19,7 @@
 
       {{ with .Description }}
         <p>{{ . }}</p>
-      {{ else }}{{ if $isNote }}{{ with .Summary }}
-        <p>{{ . | plainify }}</p>
-      {{ end }}{{ end }}{{ end }}
+      {{ end }}
     </header>
 
     <div class="article-body">
