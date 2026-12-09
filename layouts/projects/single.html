@@ -1,0 +1,34 @@
+{{ define "main" }}
+  {{ $category := index .CurrentSection.Params.categories (.Params.category | default "") }}
+  {{ $status := .Params.status | default "" }}
+  {{ $showStatus := and $status (ne $status "Active") }}
+  <article class="article">
+    <header class="article-header">
+      {{ if or $category $showStatus .Params.stack }}
+        <div class="post-meta">
+          {{ with $category }}<span class="project-category"{{ if isset . "hue" }} style="--hue: {{ .hue }}"{{ end }}>{{ .title }}</span>{{ end }}
+          {{ if $showStatus }}<span>{{ $status }}</span>{{ end }}
+          {{ with .Params.stack }}<span>{{ . }}</span>{{ end }}
+        </div>
+      {{ end }}
+
+      <h1>{{ .Title }}</h1>
+
+      {{ with .Description }}
+        <p>{{ . }}</p>
+      {{ end }}
+
+      {{ if or .Params.website .Params.source .Params.docs }}
+        <ul class="project-links">
+          {{ with .Params.website }}<li><a href="{{ . }}">Website</a></li>{{ end }}
+          {{ with .Params.source }}<li><a href="{{ . }}">Source</a></li>{{ end }}
+          {{ with .Params.docs }}<li><a href="{{ . }}">Documentation</a></li>{{ end }}
+        </ul>
+      {{ end }}
+    </header>
+
+    <div class="article-body">
+      {{ .Content }}
+    </div>
+  </article>
+{{ end }}

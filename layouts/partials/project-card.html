@@ -1,0 +1,23 @@
+{{ $category := index .CurrentSection.Params.categories (.Params.category | default "") }}
+{{ $status := .Params.status | default "" }}
+<article class="project-card"{{ with $category }}{{ if isset . "hue" }} style="--hue: {{ .hue }}"{{ end }}{{ end }}>
+  {{ if or $category (ne $status "Active") }}
+    <header class="project-card__top">
+      <span class="project-card__category">{{ with $category }}{{ .title }}{{ end }}</span>
+      {{ if and $status (ne $status "Active") }}<span>{{ $status }}</span>{{ end }}
+    </header>
+  {{ end }}
+
+  <h2 class="project-card__title">
+    {{ with .Params.glyph }}<span class="project-card__glyph" aria-hidden="true">{{ . }}&#xFE0E;</span>{{ end }}
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </h2>
+
+  {{ with .Description }}
+    <p class="project-card__desc">{{ . }}</p>
+  {{ end }}
+
+  {{ with .Params.stack }}
+    <footer class="project-card__stack">{{ . }}</footer>
+  {{ end }}
+</article>
