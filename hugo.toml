@@ -10,7 +10,7 @@ disableKinds = ['taxonomy', 'term']
 [params]
   author = 'Tom Bell'
   description = 'Notes on software, programming, operations, and tools.'
-  intro = 'Software engineer in Manchester. Notes on software, macOS tools, and keeping systems running.'
+  intro = 'Software engineer in Manchester making computers behave, building small macOS tools, and taking notes.'
   location = 'Manchester, United Kingdom'
   lookingForWork = true
   cvURL = 'https://github.com/tombell/curriculum-vitae/releases/download/v9.0.0/curriculum-vitae.pdf'
