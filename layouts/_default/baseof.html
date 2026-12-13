@@ -9,14 +9,14 @@
     {{ with site.Home.OutputFormats.Get "rss" -}}
       <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
     {{ end -}}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#1c1c1c">
     <link rel="stylesheet" href="/css/theme.css">
+    <script type="module" src="/js/keys.js"></script>
     <title>{{ block "title" . }}{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} / {{ site.Title }}{{ end }}{{ end }}</title>
   </head>
 
   <body>
+    <div class="keys" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <div class="site-shell">

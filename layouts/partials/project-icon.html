@@ -1,0 +1,29 @@
+{{ with .Params.glyph }}
+  <svg class="project-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+    {{ if eq . "✦" }}
+      <path d="M16 3Q18 19 33 21Q18 23 16 39Q14 23 0 21Q14 19 16 3M31 0Q32 8 40 9Q32 10 31 18Q30 10 22 9Q30 8 31 0"/>
+    {{ else if eq . "▦" }}
+      <g stroke="currentColor" stroke-width="2.5" fill="var(--bg)">
+        <rect x="3" y="5" width="28" height="23" rx="3"/>
+        <rect x="10" y="12" width="27" height="23" rx="3"/>
+        <path d="M10 19h27m-16 0v16m0-8h16"/>
+      </g>
+    {{ else if eq . "⌥" }}
+      <g transform="rotate(-9 20 20)">
+        <rect x="4" y="7" width="32" height="30" rx="6"/>
+        <rect x="4" y="3" width="32" height="29" rx="6" stroke="var(--bg)" stroke-width="1.5"/>
+        <path d="M10 11h6l8 13h6m-8-13h8" fill="none" stroke="var(--bg)" stroke-width="3"/>
+      </g>
+    {{ else if eq . "✉" }}
+      <g transform="rotate(-8 20 20)">
+        <rect x="3" y="8" width="34" height="24" rx="4"/>
+        <path d="m3 11 17 12 17-12" stroke="var(--bg)" stroke-width="2.5" fill="none"/>
+      </g>
+    {{ else if eq . "◉" }}
+      <path d="M11 5h18a9 9 0 0 1 9 9v8a9 9 0 0 1-9 9H18l-9 6v-6a9 9 0 0 1-7-9v-8a9 9 0 0 1 9-9Z"/>
+      <path d="M14 15v6m12-6v6" stroke="var(--bg)" stroke-width="4" stroke-linecap="round"/>
+    {{ else }}
+      <text x="20" y="30" text-anchor="middle" font-size="30">{{ . }}&#xFE0E;</text>
+    {{ end }}
+  </svg>
+{{ end }}

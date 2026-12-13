@@ -5,12 +5,13 @@ disableKinds = ['taxonomy', 'term']
 
 [markup]
   [markup.highlight]
-    style = 'tokyonight-night'
+    style = 'gruvbox'
 
 [params]
+  featuredProjects = ['conjuror', 'swm', 'skbd', 'pigeon', 'poppet']
   author = 'Tom Bell'
   description = 'Notes on software, programming, operations, and tools.'
-  intro = 'Software engineer in Manchester making computers behave, building small macOS tools, and taking notes.'
+  intro = "I'm a software engineer in **Manchester**.  \nI build things to make *work* and *play* better for everyone."
   location = 'Manchester, United Kingdom'
   lookingForWork = true
   cvURL = 'https://github.com/tombell/curriculum-vitae/releases/download/v9.0.0/curriculum-vitae.pdf'
@@ -31,6 +32,6 @@ disableKinds = ['taxonomy', 'term']
   weight = 15
 
 [[menus.main]]
-  name = 'Feed'
+  name = 'RSS'
   url = '/index.xml'
   weight = 20

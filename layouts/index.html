@@ -1,24 +1,36 @@
 {{ define "main" }}
-  {{ $notes := where site.RegularPages "Section" "notes" }}
-
-  <section class="hero" aria-label="Introduction">
-    <p>{{ site.Params.intro }}</p>
-  </section>
-
-  <section class="section-block" aria-labelledby="recent-title">
-    <div class="section-heading">
-      <h1 id="recent-title">Notes</h1>
-      {{ if gt (len $notes) 6 }}
-        <a class="section-heading__more" href="{{ "/notes/" | relURL }}">All notes</a>
-      {{ end }}
+  <header class="hero">
+    <div>
+      <h1>{{ site.Title }}</h1>
+      <p>{{ site.Params.intro | markdownify }}</p>
     </div>
+    <img src="{{ "/images/castlefield.webp" | relURL }}" width="1500" height="400" alt="Sunset over Castlefield, Manchester">
+  </header>
 
-    <div class="post-ledger post-ledger--home">
-      {{ range first 6 $notes }}
-        {{ partial "post-row.html" . }}
-      {{ else }}
-        <p class="empty-state">No notes yet.</p>
+  {{ with first 3 (where site.RegularPages.ByDate.Reverse "Section" "notes") }}
+    <section class="home-section">
+      <h2>Latest notes</h2>
+      {{ range . }}
+        <a class="home-row home-row--note" href="{{ .RelPermalink }}">
+          <strong>{{ .Title }}</strong>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+        </a>
       {{ end }}
-    </div>
-  </section>
+    </section>
+  {{ end }}
+
+  {{ with site.Params.featuredProjects }}
+    <section class="home-section">
+      <h2>Projects</h2>
+      {{ range . }}
+        {{ with site.GetPage (printf "/projects/%s" .) }}
+          <a class="home-row" data-project="{{ .File.ContentBaseName }}" href="{{ .RelPermalink }}">
+            {{ partial "project-icon.html" . }}
+            <strong>{{ .Title }}</strong>
+            <span>{{ .Params.tagline | default .Description }}</span>
+          </a>
+        {{ end }}
+      {{ end }}
+    </section>
+  {{ end }}
 {{ end }}
