@@ -2,7 +2,9 @@
   <header class="hero">
     <div>
       <h1>{{ site.Title }}</h1>
-      <p>{{ site.Params.intro | markdownify }}</p>
+      {{ range site.Params.intro }}
+        <p>{{ . | markdownify }}</p>
+      {{ end }}
     </div>
     <img src="{{ "/images/castlefield.webp" | relURL }}" width="1500" height="400" alt="Sunset over Castlefield, Manchester">
   </header>

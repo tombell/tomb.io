@@ -11,7 +11,10 @@ disableKinds = ['taxonomy', 'term']
   featuredProjects = ['conjuror', 'swm', 'skbd', 'pigeon', 'poppet']
   author = 'Tom Bell'
   description = 'Notes on software, programming, operations, and tools.'
-  intro = "I'm a software engineer in **Manchester**.  \nI build things to make *work* and *play* better for everyone."
+  intro = [
+    "I'm a software engineer in **Manchester**.",
+    "I build things to make *work* and *play* better for everyone."
+  ]
   location = 'Manchester, United Kingdom'
   lookingForWork = true
   cvURL = 'https://github.com/tombell/curriculum-vitae/releases/download/v9.0.0/curriculum-vitae.pdf'
