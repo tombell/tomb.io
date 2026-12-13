@@ -8,12 +8,17 @@
   </header>
 
   <section class="section-block">
-    <div class="project-grid">
-      {{ range .Pages.ByWeight }}
-        {{ partial "project-card.html" . }}
-      {{ else }}
-        <p class="empty-state">No projects yet.</p>
-      {{ end }}
-    </div>
+    {{ range .Pages.ByWeight }}
+      <article class="project-row" data-project="{{ .File.ContentBaseName }}">
+        {{ partial "project-icon.html" . }}
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <div>
+          {{ with .Description }}<p>{{ . }}</p>{{ end }}
+          {{ partial "project-meta.html" . }}
+        </div>
+      </article>
+    {{ else }}
+      <p class="empty-state">No projects yet.</p>
+    {{ end }}
   </section>
 {{ end }}

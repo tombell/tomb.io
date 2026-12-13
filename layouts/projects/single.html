@@ -1,16 +1,7 @@
 {{ define "main" }}
-  {{ $category := index .CurrentSection.Params.categories (.Params.category | default "") }}
-  {{ $status := .Params.status | default "" }}
-  {{ $showStatus := and $status (ne $status "Active") }}
   <article class="article" data-project="{{ .File.ContentBaseName }}">
     <header class="article-header">
-      {{ if or $category $showStatus .Params.stack }}
-        <div class="post-meta">
-          {{ with $category }}<span class="project-category">{{ .title }}</span>{{ end }}
-          {{ if $showStatus }}<span>{{ $status }}</span>{{ end }}
-          {{ with .Params.stack }}<span>{{ . }}</span>{{ end }}
-        </div>
-      {{ end }}
+      {{ partial "project-meta.html" . }}
 
       <h1>{{ .Title }}</h1>
 
