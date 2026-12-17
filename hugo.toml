@@ -16,7 +16,7 @@ disableKinds = ['taxonomy', 'term']
     "I build things to make *work* and *play* better for everyone."
   ]
   location = 'Manchester, United Kingdom'
-  lookingForWork = true
+  lookingForWork = false
   cvURL = 'https://github.com/tombell/curriculum-vitae/releases/download/v9.0.0/curriculum-vitae.pdf'
 
 [[menus.main]]
