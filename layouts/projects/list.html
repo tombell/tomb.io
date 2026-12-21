@@ -7,6 +7,8 @@
     {{ end }}
   </header>
 
+  {{ partial "project-map.html" . }}
+
   <section class="section-block">
     {{ range .Pages.ByWeight }}
       <article class="project-row" data-project="{{ .File.ContentBaseName }}">

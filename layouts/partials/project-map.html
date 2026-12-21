@@ -1,0 +1,58 @@
+{{ $islands := slice
+  (dict "id" "poppet" "name" "Poppet Hollow")
+  (dict "id" "conjuror" "name" "Conjuror Heights")
+  (dict "id" "stark" "name" "Stark Valley")
+  (dict "id" "pigeon" "name" "Pigeon Post")
+  (dict "id" "runefoundry" "name" "Runefoundry")
+}}
+<section class="isles" aria-label="The Isles" hidden>
+  <div class="isles__map">
+    <img src="/images/projects/isles.webp" width="1536" height="1024" alt="The Isles, five islands connected by wooden bridges">
+    {{ partial "isles-motion.html" . }}
+    {{ range $islands }}
+      <button class="isles__spot isles__spot--{{ .id }}" aria-label="{{ .name }}"
+              aria-haspopup="dialog" aria-controls="guide-{{ .id }}"></button>
+    {{ end }}
+  </div>
+  <p>Choose an island to explore its projects. <button class="isles__motion" type="button">Pause animation</button></p>
+
+  {{ range $islands }}
+    <dialog closedby="any" id="guide-{{ .id }}" aria-labelledby="title-{{ .id }}">
+      <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+      <h2 id="title-{{ .id }}">{{ .name }}</h2>
+      {{ if eq .id "stark" }}
+        <p><a href="https://stark.software/">Stark</a> is a family of macOS tools.</p>
+        <ul>
+          <li><a href="/projects/swm/">swm</a> tiles windows.</li>
+          <li><a href="/projects/skbd/">skbd</a> binds keyboard shortcuts.</li>
+          <li><a href="https://stark.software/stags/">stags</a> groups windows by tag.</li>
+          <li><a href="https://stark.software/sbar/">sbar</a> builds a custom status bar.</li>
+          <li><a href="https://stark.software/sborders/">sborders</a> highlights the focused window.</li>
+        </ul>
+      {{ else if eq .id "runefoundry" }}
+        <p>Runefoundry makes tools for Riftbound players. Build decks in Runevault and play online with friends in Runetable.</p>
+        <a href="https://github.com/runefoundry">Runefoundry on GitHub</a>
+      {{ else }}
+        {{ with site.GetPage (printf "/projects/%s" .id) }}
+          <p>{{ .Description }}</p>
+          <a href="{{ .RelPermalink }}">About {{ .Title }}</a>
+        {{ end }}
+      {{ end }}
+    </dialog>
+  {{ end }}
+</section>
+<script>
+  const isles = document.querySelector('.isles');
+  if (window.HTMLDialogElement?.prototype.showModal) {
+    for (const spot of isles.querySelectorAll('.isles__spot')) {
+      const guide = document.getElementById(spot.getAttribute('aria-controls'));
+      spot.addEventListener('click', () => guide.showModal());
+    }
+    const motion = isles.querySelector(".isles__motion");
+    motion.addEventListener("click", () => {
+      const paused = isles.classList.toggle("isles--paused");
+      motion.textContent = paused ? "Resume animation" : "Pause animation";
+    });
+    isles.hidden = false;
+  }
+</script>

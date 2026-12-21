@@ -607,3 +607,131 @@ h3 {
     font-size: 0.76rem;
   }
 }
+
+.isles { margin-bottom: 2rem; }
+.isles__map { position: relative; }
+.isles__map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.isles > p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  margin: 0.5rem 0 0;
+  text-align: center;
+}
+
+/* Bounds follow the artwork, including each island's nameplate. */
+.isles__spot {
+  position: absolute;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 20%;
+}
+
+.isles__spot--poppet { inset: 2% 69% 61% 1%; }
+.isles__spot--conjuror { inset: 2% 1% 61% 69%; }
+.isles__spot--stark { inset: 21% 31% 25%; }
+.isles__spot--pigeon { inset: 49% 72% 9% 1%; }
+.isles__spot--runefoundry { inset: 48% 1% 8% 72%; }
+
+.isles__spot:is(:hover, :focus-visible, :active) {
+  background: #fff3b51a;
+  outline: 3px solid #fff3b5;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 6px #142040aa;
+}
+
+.isles dialog {
+  width: min(24rem, 92vw);
+  background: #142040;
+  border: 3px solid #ffdc88;
+  color: #fff3d5;
+  padding: 1.5rem;
+  box-shadow: 0 0 0 4px #0a1022;
+}
+
+.isles dialog::backdrop { background: #060d20ad; }
+.isles dialog h2 { color: #ffdc88; margin-right: 2rem; }
+.isles dialog a { color: #a4ecff; }
+.isles dialog ul { padding-left: 1.2rem; margin-bottom: 0; }
+.isles dialog li + li { margin-top: 0.6rem; }
+.isles dialog button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font-size: 1.6rem;
+  border: 0;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.isles__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.isles__motion {
+  background: none;
+  border: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.isles-blink { animation: isles-blink 6s steps(1) infinite; }
+.isles-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: isles-glint 4.4s steps(5) infinite;
+}
+.isles-falls { animation: isles-flow 0.7s steps(6) infinite; }
+.isles-ember { animation: isles-rise 2.3s steps(12) infinite; }
+.isles-petal { animation: isles-fall 6s steps(30) infinite; }
+
+.isles--paused .isles__scene *,
+.isles:has(dialog[open]) .isles__scene * {
+  animation-play-state: paused;
+}
+
+@keyframes isles-blink {
+  0%, 97% { opacity: 0; }
+  94% { opacity: 1; }
+}
+
+@keyframes isles-glint {
+  0%, 64%, 100% { transform: scale(0); }
+  82% { transform: scale(1.25); }
+}
+
+@keyframes isles-flow {
+  to { stroke-dashoffset: -30; }
+}
+
+@keyframes isles-rise {
+  from { transform: translate(0, 0); }
+  50% { transform: translate(-9px, -30px); }
+  to { transform: translate(8px, -56px); opacity: 0; }
+}
+
+@keyframes isles-fall {
+  from { transform: translate(0, 0); }
+  35% { transform: translate(46px, 52px); }
+  65% { transform: translate(26px, 96px); }
+  to { transform: translate(72px, 144px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isles__scene, .isles__motion { display: none; }
+}

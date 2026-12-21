@@ -1,0 +1,68 @@
+{{/* Draw on the original 1536 × 1024 pixel grid so the details scale with the map. */}}
+<svg class="isles__scene" viewBox="0 0 1536 1024" aria-hidden="true">
+  <defs>
+    <path id="glint" d="M-4 -5V-15H4V-5H8V-2H14V3H5V7H3V15H-3V6H-6V3H-14V-3H-7V-5Z"/>
+    <g id="blink">
+      <path d="M-7 -10H7V10H-7Z"/>
+      <path fill="#101526" d="M-5 2H5V6H-5Z"/>
+    </g>
+  </defs>
+
+  {{/* Poppet smiles, Conjuror winks and Pigeon opens its other eye. */}}
+  <g class="isles-blink" fill="#172b4a">
+    <path d="M195 197H209V218H195Z M226 191H241V215H226Z"/>
+    <path d="M196 211V207H200V203H205V207H209V211H205V208H200V211Z" fill="#fff1cf"/>
+    <path d="M227 208V204H231V200H236V204H240V208H236V205H231V208Z" fill="#fff1cf"/>
+  </g>
+  <g class="isles-blink" style="animation-delay:-3s">
+    <ellipse cx="1197" cy="219" rx="15" ry="17" fill="#ffe9c4" transform="rotate(24 1197 219)"/>
+    <path d="M1187 222Q1196 212 1206 222" stroke="#26151a" stroke-width="5" fill="none"/>
+  </g>
+  <g class="isles-blink" style="animation-delay:-1.6s">
+    <circle cx="256" cy="715" r="10" stroke="#191627" stroke-width="2" fill="#fff8ea"/>
+    <circle cx="259" cy="716" r="8" fill="#171427"/>
+    <circle cx="262" cy="712" r="3" fill="white"/>
+  </g>
+
+  {{/* Stark Valley, left to right in two rows. */}}
+  {{ range slice
+    (slice 612 544 0 21 "#d3ee60" 1)
+    (slice 714 525 0 26 "#d4eb53" 4)
+    (slice 834 535 0 19 "#cdea58" 2)
+    (slice 593 614 -10 17 "#ffed91" 5)
+    (slice 734 637 0 23 "#cee954" 3)
+    (slice 878 622 10 16 "#151c24" 0)
+  }}
+    <g transform="translate({{ index . 0 }} {{ index . 1 }}) rotate({{ index . 2 }})" fill="{{ index . 4 }}">
+      <g class="isles-blink" style="animation-delay:-{{ index . 5 }}s">
+        <use href="#blink"/>
+        <use href="#blink" x="{{ index . 3 }}"/>
+        {{ if eq (index . 0) 878 }}
+          <path fill="#dbf581" d="M-4 1H4V4H-4Z M12 1H20V4H12Z"/>
+        {{ end }}
+      </g>
+    </g>
+  {{ end }}
+
+  <g fill="#fff8b2">
+    {{ range $i, $point := slice "1137 151" "1286 208" "1241 112" "1362 617" "768 43" }}
+      <g transform="translate({{ $point }})"><use class="isles-glint" href="#glint" style="animation-delay:-{{ $i }}s"/></g>
+    {{ end }}
+  </g>
+  <g fill="#d8ffff">
+    {{ range $i, $point := slice "83 456" "486 72" "945 860" "634 937" "1472 433" "388 921" "878 818" "500 261" }}
+      <g transform="translate({{ $point }})"><use class="isles-glint" href="#glint" style="animation-delay:-{{ $i }}.5s"/></g>
+    {{ end }}
+  </g>
+  <path class="isles-falls" d="M886 340v36 M895 348v26 M1429 278v56 M1437 292v45 M977 646v32 M987 640v40" stroke="#fff" stroke-width="4" stroke-dasharray="12 18"/>
+  <g fill="#ffdc64">
+    {{ range $i, $x := slice 1171 1254 1421 1473 }}
+      <path class="isles-ember" style="animation-delay:-{{ $i }}s" d="M{{ $x }} {{ index (slice 739 706 716 693) $i }}h6v8h-6Z"/>
+    {{ end }}
+  </g>
+  <g fill="#ffafcd">
+    <path class="isles-petal" d="M77 104h12v7h-6v4h-6Z"/>
+    <path class="isles-petal" style="animation-delay:-2s" d="M171 83h11v9h-11Z"/>
+    <path class="isles-petal" style="animation-delay:-4s" d="M35 160h12v6h-4v5h-8Z"/>
+  </g>
+</svg>
