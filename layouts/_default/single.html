@@ -1,26 +1,46 @@
 {{ define "main" }}
   {{ $isNote := eq .Section "notes" }}
 
-  <article class="article{{ if not $isNote }} article--page{{ end }}">
-    <header class="article-header">
-      {{ if $isNote }}
-        <div class="post-meta">
-          {{ with .Date }}
-            <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2 January 2006" }}</time>
-          {{ end }}
-
-          {{ if gt .ReadingTime 0 }}
-            <span>{{ .ReadingTime }} min read</span>
-          {{ end }}
-        </div>
+  {{ $sections := slice }}
+  {{ if $isNote }}
+    {{ range .Fragments.Headings }}
+      {{ if eq .Level 2 }}
+        {{ $sections = $sections | append . }}
+      {{ else }}
+        {{ range where .Headings "Level" 2 }}{{ $sections = $sections | append . }}{{ end }}
       {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ $hasContents := ge (len $sections) 3 }}
 
+  {{ partial "record.html" (dict
+    "bands" (cond $hasContents (len $sections) 7)
+    "title" site.Title
+    "note" (cond (and $isNote (not .Date.IsZero)) (.Date.Format "2 January 2006") .Title)
+  ) }}
+
+  <article class="page{{ if $hasContents }} page--contents{{ end }}">
+    <header class="page-header">
       <h1>{{ .Title }}</h1>
-
-      {{ with .Description }}
-        <p>{{ . }}</p>
+      {{ if $isNote }}
+        <p>
+          {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>,{{ end }}
+          {{ .ReadingTime }} min read
+        </p>
+      {{ else }}
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
       {{ end }}
     </header>
+
+    {{ if $hasContents }}
+      <nav class="contents" aria-label="Contents">
+        <ol>
+          {{ range $i, $section := $sections }}
+            <li><a href="#{{ .ID }}" data-section="{{ $i }}">{{ .Title | safeHTML }}</a></li>
+          {{ end }}
+        </ol>
+      </nav>
+    {{ end }}
 
     <div class="article-body">
       {{ .Content }}

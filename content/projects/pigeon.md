@@ -1,9 +1,10 @@
 ---
 title: "Pigeon"
-description: "Self-hostable dead-man's-switch monitoring for backups and cron jobs, on Cloudflare."
+description: "Self-hostable dead-man’s-switch monitoring for backups and cron jobs, on Cloudflare."
 weight: 17
 params:
-  tagline: "Get alerts when backups or cron jobs stop running."
+  kind: "Alerts"
+  color: "#f6f1e4"
   category: "self-hosted"
   glyph: "✉"
   status: "Active"

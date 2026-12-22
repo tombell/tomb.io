@@ -3,7 +3,8 @@ title: "Poppet"
 description: "A personal AI agent that runs locally, with chat in the terminal, a browser, Discord, Slack, or Telegram."
 weight: 15
 params:
-  tagline: "Chat with a personal AI agent that runs on your machine."
+  kind: "AI agent"
+  color: "#ff9478"
   category: "self-hosted"
   glyph: "◉"
   status: "Active"

@@ -8,14 +8,10 @@ disableKinds = ['taxonomy', 'term']
     style = 'gruvbox'
 
 [params]
-  featuredProjects = ['conjuror', 'swm', 'skbd', 'pigeon', 'poppet']
+  featuredProjects = ['conjuror', 'swm', 'skbd', 'pigeon', 'poppet', 'sync-the-veil']
   author = 'Tom Bell'
   description = 'Notes on software, programming, operations, and tools.'
-  intro = [
-    "I'm a software engineer in **Manchester**.",
-    "I build things to make *work* and *play* better for everyone."
-  ]
-  location = 'Manchester, United Kingdom'
+  intro = "I’m a software engineer. I build things to make work and play better for everyone."
   lookingForWork = false
   cvURL = 'https://github.com/tombell/curriculum-vitae/releases/download/v9.0.0/curriculum-vitae.pdf'
 

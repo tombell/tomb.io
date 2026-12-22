@@ -22,6 +22,9 @@
     {{ else if eq . "◉" }}
       <path d="M11 5h18a9 9 0 0 1 9 9v8a9 9 0 0 1-9 9H18l-9 6v-6a9 9 0 0 1-7-9v-8a9 9 0 0 1 9-9Z"/>
       <path d="M14 15v6m12-6v6" stroke="var(--bg)" stroke-width="4" stroke-linecap="round"/>
+    {{ else if eq . "◈" }}
+      <path d="M20 3 37 20 20 37 3 20Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M20 11 29 20 20 29 11 20Z"/>
     {{ else }}
       <text x="20" y="30" text-anchor="middle" font-size="30">{{ . }}&#xFE0E;</text>
     {{ end }}

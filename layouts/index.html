@@ -1,38 +1,55 @@
 {{ define "main" }}
-  <header class="hero">
-    <div>
+  {{ $notes := first 3 (where site.RegularPages.ByDate.Reverse "Section" "notes") }}
+  {{ $projects := slice }}
+  {{ range site.Params.featuredProjects }}
+    {{ with site.GetPage (printf "/projects/%s" .) }}
+      {{ $projects = $projects | append . }}
+    {{ end }}
+  {{ end }}
+
+  <div class="home">
+    {{ partial "record.html" (dict
+      "bands" (math.Max 7 (add (len $notes) (len $projects)))
+      "title" site.Title
+      "note" "Notes / Projects"
+    ) }}
+
+    <div class="home-content">
       <h1>{{ site.Title }}</h1>
-      {{ range site.Params.intro }}
-        <p>{{ . | markdownify }}</p>
+      <p class="home-intro">{{ site.Params.intro }}</p>
+
+      {{ with $notes }}
+        <section>
+          <h2>Side A: Notes</h2>
+          <ol class="tracks">
+            {{ range $i, $note := . }}
+              <li>
+                <a href="{{ .RelPermalink }}" data-band="{{ $i }}">
+                  <strong>{{ .Title }}</strong>
+                  <span>{{ .ReadingTime }} min</span>
+                </a>
+                {{ if eq $i 0 }}{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ end }}
+              </li>
+            {{ end }}
+          </ol>
+        </section>
+      {{ end }}
+
+      {{ with $projects }}
+        <section>
+          <h2>Side B: Projects</h2>
+          <ol class="tracks">
+            {{ range $i, $project := . }}
+              <li>
+                <a href="{{ .RelPermalink }}" data-band="{{ add (len $notes) $i }}"{{ with .Params.color }} data-color="{{ . }}"{{ end }}>
+                  <strong>{{ .Title }}</strong>
+                  {{ with .Params.kind }}<span>{{ . }}</span>{{ end }}
+                </a>
+              </li>
+            {{ end }}
+          </ol>
+        </section>
       {{ end }}
     </div>
-    <img src="{{ "/images/castlefield.webp" | relURL }}" width="1500" height="400" alt="Sunset over Castlefield, Manchester">
-  </header>
-
-  {{ with first 3 (where site.RegularPages.ByDate.Reverse "Section" "notes") }}
-    <section class="home-section">
-      <h2>Latest notes</h2>
-      {{ range . }}
-        <a class="home-row home-row--note" href="{{ .RelPermalink }}">
-          <strong>{{ .Title }}</strong>
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
-        </a>
-      {{ end }}
-    </section>
-  {{ end }}
-
-  {{ with site.Params.featuredProjects }}
-    <section class="home-section">
-      <h2>Projects</h2>
-      {{ range . }}
-        {{ with site.GetPage (printf "/projects/%s" .) }}
-          <a class="home-row" data-project="{{ .File.ContentBaseName }}" href="{{ .RelPermalink }}">
-            {{ partial "project-icon.html" . }}
-            <strong>{{ .Title }}</strong>
-            <span>{{ .Params.tagline | default .Description }}</span>
-          </a>
-        {{ end }}
-      {{ end }}
-    </section>
-  {{ end }}
+  </div>
 {{ end }}
