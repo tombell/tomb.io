@@ -1,0 +1,8 @@
+{{- /* Adds dimensions to images in static/ so text doesn't move as they load. */ -}}
+{{- $file := printf "static%s" .Destination -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- if and (hasPrefix .Destination "/") (fileExists $file) (not (hasSuffix .Destination ".svg")) }}
+    {{- with imageConfig $file }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}
+  {{- end }}>
+{{- /**/ -}}
