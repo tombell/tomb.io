@@ -30,7 +30,7 @@ Once I got deep into finishing the first version of swm and debugging issues, I 
 
 ## Building things I’d kept putting off
 
-{{< figure src="/images/notes/how-i-came-to-use-ai-in-2026/chatgpt.webp" alt="My ChatGPT Pro profile showing usage statistics and daily token activity." caption="My ChatGPT usage as of September 2026." >}}
+{{< figure src="/images/notes/how-i-came-to-use-ai-in-2026/chatgpt.webp" width="1522" height="980" alt="My ChatGPT Pro profile showing usage statistics and daily token activity." caption="My ChatGPT usage as of September 2026." >}}
 
 Since then I've used it to help build a companion iPad/iPhone app for the solo RPG [Four Against Darkness][4ad], with party management, dungeon mapping, dice rolling, and session notes.
 
@@ -45,7 +45,7 @@ I use the Claude app for work and the ChatGPT app for personal projects. I also 
 
 When I want to build a feature for a side project, I ask my agent to investigate whether it's feasible and suggest how best to implement it. If the plan looks overcomplicated, I work with the agent to simplify it before starting implementation. Once it's built, I manually test it to see if it works as expected, then go back and forth with the agent to fix bugs and tweak the behaviour. Once I'm happy with how it works, I review the code to make sure it's maintainable and follows the language's conventions.
 
-{{< figure src="/images/notes/how-i-came-to-use-ai-in-2026/pi.webp" alt="Minimal Pi agent setup" caption="My minimal Pi agent setup." >}}
+{{< figure src="/images/notes/how-i-came-to-use-ai-in-2026/pi.webp" width="1412" height="956" alt="Minimal Pi agent setup" caption="My minimal Pi agent setup." >}}
 
 When needing a CLI agent, I typically switch between `codex` and `pi` depending on how much work I plan to do, or if I want to make use of some of the ChatGPT plugins I have installed. For my personal projects, I mostly use the ChatGPT app to manage multiple sessions at once. With these tools, I can keep my side projects moving and try out ideas for apps or websites without committing a ton of time to them.
 
@@ -61,7 +61,7 @@ Another big change in my typical workflow is using [herdr][herdr] instead of `tm
 
 ## Building with a personal assistant
 
-{{< figure src="/images/notes/how-i-came-to-use-ai-in-2026/hermes.webp" alt="Hermes in Discord giving a morning weather report" caption="My Hermes agent giving me a morning weather report." >}}
+{{< figure src="/images/notes/how-i-came-to-use-ai-in-2026/hermes.webp" width="1528" height="1154" alt="Hermes in Discord giving a morning weather report" caption="My Hermes agent giving me a morning weather report." >}}
 
 Somewhere during the spring or early summer, I ended up setting up Hermes as my personal assistant in a private Discord server. I was in the same boat as most other people wondering, "What would I even use it for?" All I knew was I had it hooked up to an opencode go subscription using Deepseek V4 Flash, because I didn't know how many tokens it would even consume.
 
