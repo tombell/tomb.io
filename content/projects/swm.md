@@ -3,7 +3,8 @@ title: "Stark Window Manager"
 description: "A command-line window manager for macOS, with optional automatic tiling."
 weight: 20
 params:
-  tagline: "Tile windows on macOS from the command line."
+  kind: "Windows"
+  color: "#63cf9b"
   category: "macos"
   glyph: "▦"
   status: "Active"

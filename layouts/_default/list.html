@@ -1,33 +1,38 @@
 {{ define "main" }}
-  <header class="page-header">
-    <h1>{{ .Title }}</h1>
+  {{ $pages := .Paginator.Pages }}
+  {{ partial "record.html" (dict "bands" (math.Max 7 (len $pages)) "title" site.Title "note" .Title) }}
 
-    {{ with .Description }}
-      <p>{{ . }}</p>
+  <div class="page">
+    <header class="page-header">
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </header>
+
+    {{ with $pages }}
+      <ol class="tracks tracks--notes">
+        {{ range $i, $note := . }}
+          <li>
+            <a href="{{ .RelPermalink }}" data-band="{{ $i }}">
+              <strong>{{ .Title }}</strong>
+              <span>{{ .ReadingTime }} min</span>
+            </a>
+            {{ with .Description }}<p>{{ . }}</p>{{ end }}
+            {{ if not .Date.IsZero }}
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ol>
+    {{ else }}
+      <p>Nothing published here yet.</p>
     {{ end }}
-  </header>
-
-  <section class="section-block">
-    <div class="post-ledger">
-      {{ range .Paginator.Pages }}
-        {{ partial "post-row.html" . }}
-      {{ else }}
-        <p class="empty-state">Nothing published here yet.</p>
-      {{ end }}
-    </div>
 
     {{ if gt .Paginator.TotalPages 1 }}
       <nav class="pagination" aria-label="Pagination">
-        {{ with .Paginator.Prev }}
-          <a href="{{ .URL }}">Newer</a>
-        {{ end }}
-
+        {{ with .Paginator.Prev }}<a href="{{ .URL }}">Newer</a>{{ end }}
         <span>Page {{ .Paginator.PageNumber }} of {{ .Paginator.TotalPages }}</span>
-
-        {{ with .Paginator.Next }}
-          <a href="{{ .URL }}">Older</a>
-        {{ end }}
+        {{ with .Paginator.Next }}<a href="{{ .URL }}">Older</a>{{ end }}
       </nav>
     {{ end }}
-  </section>
+  </div>
 {{ end }}

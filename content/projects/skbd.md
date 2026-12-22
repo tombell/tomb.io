@@ -3,7 +3,8 @@ title: "Stark Key Bind Daemon"
 description: "A macOS daemon for binding keyboard shortcuts to shell commands."
 weight: 30
 params:
-  tagline: "Run shell commands with keyboard shortcuts."
+  kind: "Shortcuts"
+  color: "#ffd447"
   category: "macos"
   glyph: "⌥"
   status: "Active"

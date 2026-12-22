@@ -1,8 +1,5 @@
-<footer class="site-footer">
-  <span>Written in {{ site.Params.location }}.</span>
-  {{ if site.Params.lookingForWork }}
-    <span class="work-notice">
-      Currently looking for work — <a href="{{ site.Params.cvURL }}">view my CV (PDF)</a>
-    </span>
-  {{ end }}
-</footer>
+{{ if site.Params.lookingForWork }}
+  <footer class="site-footer">
+    Currently looking for work. <a href="{{ site.Params.cvURL }}">View my CV (PDF)</a>
+  </footer>
+{{ end }}

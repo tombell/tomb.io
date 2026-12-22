@@ -1,0 +1,24 @@
+{{- /* A decorative record. Params: bands (number of tracks), title and note (label text). */ -}}
+{{- $bands := int .bands -}}
+{{- $step := div 294.0 $bands -}}
+{{- $width := sub $step 6 -}}
+{{- $grooves := int (math.Floor (div $width 5)) -}}
+<svg class="record" viewBox="-500 -500 1000 1000" aria-hidden="true">
+  <circle r="490" fill="#101216"/>
+  {{- range $i := seq 0 (sub $bands 1) }}
+  {{- $r := sub 483.0 (mul $step (add $i 0.5)) }}
+  <g class="record-band">
+    <circle r="{{ printf "%.1f" $r }}" stroke-width="{{ printf "%.1f" $width }}"/>
+    {{- range $j := seq 0 (sub $grooves 1) }}
+    <circle class="record-groove" r="{{ printf "%.1f" (add (sub $r (div $width 2)) (mul 5 (add $j 0.5))) }}"/>
+    {{- end }}
+  </g>
+  {{- end }}
+  <path fill="#fff" opacity=".055" d="M0 0-420-248A488 488 0 0 1-300-385ZM0 0 420 248A488 488 0 0 1 300 385Z"/>
+  <g class="record-label">
+    <circle r="172"/>
+    {{- with .title }}<text y="-62" font-size="38" letter-spacing="-1.5">{{ . }}</text>{{ end }}
+    {{- with .note }}<text y="82" font-size="20">{{ . }}</text>{{ end }}
+  </g>
+  <circle class="record-hole" r="13"/>
+</svg>

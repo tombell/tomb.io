@@ -9,14 +9,14 @@
     {{ with site.Home.OutputFormats.Get "rss" -}}
       <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
     {{ end -}}
-    <meta name="theme-color" content="#1c1c1c">
+    <meta name="theme-color" content="#b9d2e8">
+    <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/theme.css">
-    <script type="module" src="/js/keys.js"></script>
+    <script type="module" src="/js/record.js"></script>
     <title>{{ block "title" . }}{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} / {{ site.Title }}{{ end }}{{ end }}</title>
   </head>
 
   <body>
-    <div class="keys" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <div class="site-shell">

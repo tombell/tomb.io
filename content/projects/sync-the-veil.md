@@ -3,6 +3,8 @@ title: "Sync the Veil"
 description: "A competitive card game set in a megacity that runs on both technology and magic."
 weight: 40
 params:
+  kind: "Card game"
+  color: "#f2604a"
   category: "games"
   glyph: "◈"
   status: "In development"

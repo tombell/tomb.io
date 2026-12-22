@@ -1,25 +1,34 @@
 {{ define "main" }}
-  <article class="article" data-project="{{ .File.ContentBaseName }}">
-    <header class="article-header">
-      {{ partial "project-meta.html" . }}
+  {{ $category := index .CurrentSection.Params.categories (.Params.category | default "") }}
 
-      <h1>{{ .Title }}</h1>
+  <article class="project"{{ with .Params.color }} style="--label: {{ . | safeCSS }}"{{ end }}>
+    <div class="project-content">
+      <header class="page-header">
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      </header>
 
-      {{ with .Description }}
-        <p>{{ . }}</p>
-      {{ end }}
-
-      {{ if or .Params.website .Params.source .Params.docs }}
-        <ul class="project-links">
-          {{ with .Params.website }}<li><a href="{{ . }}">Website</a></li>{{ end }}
-          {{ with .Params.source }}<li><a href="{{ . }}">Source</a></li>{{ end }}
-          {{ with .Params.docs }}<li><a href="{{ . }}">Documentation</a></li>{{ end }}
-        </ul>
-      {{ end }}
-    </header>
-
-    <div class="article-body">
-      {{ .Content }}
+      <div class="article-body">
+        {{ .Content }}
+      </div>
     </div>
+
+    <aside class="project-aside" aria-label="Project details">
+      {{ partial "sleeve.html" . }}
+
+      <dl class="credits">
+        {{ with $category }}<dt>Category</dt><dd>{{ .title }}</dd>{{ end }}
+        {{ with .Params.status }}{{ if ne . "Active" }}<dt>Status</dt><dd>{{ . }}</dd>{{ end }}{{ end }}
+        {{ with .Params.stack }}<dt>Built with</dt><dd>{{ . }}</dd>{{ end }}
+        {{ if or .Params.website .Params.source .Params.docs }}
+          <dt>Links</dt>
+          <dd class="credits-links">
+            {{ with .Params.website }}<a href="{{ . }}">Website</a>{{ end }}
+            {{ with .Params.source }}<a href="{{ . }}">Source</a>{{ end }}
+            {{ with .Params.docs }}<a href="{{ . }}">Documentation</a>{{ end }}
+          </dd>
+        {{ end }}
+      </dl>
+    </aside>
   </article>
 {{ end }}

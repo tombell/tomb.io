@@ -3,7 +3,8 @@ title: "Conjuror"
 description: "A low-memory macOS launcher for opening apps, running Apple Shortcuts, and doing quick calculations."
 weight: 10
 params:
-  tagline: "Launch apps, run Shortcuts and do quick calculations."
+  kind: "Launcher"
+  color: "#c3adf7"
   category: "macos"
   glyph: "✦"
   status: "Active"

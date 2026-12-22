@@ -1,24 +1,22 @@
 {{ define "main" }}
-  <header class="page-header">
+  <header class="page-header page-header--projects">
     <h1>{{ .Title }}</h1>
-
-    {{ with .Description }}
-      <p>{{ . }}</p>
-    {{ end }}
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
   </header>
 
-  <section class="section-block">
-    {{ range .Pages.ByWeight }}
-      <article class="project-row" data-project="{{ .File.ContentBaseName }}">
-        {{ partial "project-icon.html" . }}
-        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-        <div>
+  {{ with .Pages.ByWeight }}
+    <ul class="sleeves">
+      {{ range . }}
+        <li{{ with .Params.color }} style="--label: {{ . | safeCSS }}"{{ end }}>
+          <a href="{{ .RelPermalink }}">
+            {{ partial "sleeve.html" . }}
+            <h2>{{ .Title }}</h2>
+          </a>
           {{ with .Description }}<p>{{ . }}</p>{{ end }}
-          {{ partial "project-meta.html" . }}
-        </div>
-      </article>
-    {{ else }}
-      <p class="empty-state">No projects yet.</p>
-    {{ end }}
-  </section>
+        </li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    <p>No projects yet.</p>
+  {{ end }}
 {{ end }}
