@@ -8,7 +8,7 @@ disableKinds = ['taxonomy', 'term']
     style = 'gruvbox'
 
 [params]
-  featuredProjects = ['conjuror', 'swm', 'skbd', 'pigeon', 'poppet', 'sync-the-veil']
+  featuredProjects = ['conjuror', 'swm', 'skbd', 'pigeon', 'poppet', 'dragoon', 'sync-the-veil']
   author = 'Tom Bell'
   description = 'Notes on software, programming, operations, and tools.'
   intro = "I’m a software engineer. I build things to make work and play better for everyone."

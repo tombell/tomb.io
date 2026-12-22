@@ -6,6 +6,8 @@ params:
   categories:
     macos:
       title: "macOS tools"
+    command-line:
+      title: "Command line"
     self-hosted:
       title: "Self-hosted"
     games:
