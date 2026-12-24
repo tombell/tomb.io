@@ -32,6 +32,17 @@
     {{ else if eq . "🩸" }}
       <path d="M20 2C23 10 33 17 33 26a13 13 0 0 1-26 0C7 17 17 10 20 2Z"/>
       <path d="M13 26a7 7 0 0 0 6 7" fill="none" stroke="var(--bg)" stroke-width="3" stroke-linecap="round"/>
+    {{ else if eq . "♥" }}
+      <path d="M20 36C9 28 3 21 3 13.5A9 9 0 0 1 20 9a9 9 0 0 1 17 4.5C37 21 31 28 20 36Z"/>
+      <path d="M3 20h10l3-6 5 12 3-6h13" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    {{ else if eq . "▬" }}
+      <rect x="1" y="12" width="38" height="16" rx="5"/>
+      <path d="m7 17 3 3-3 3m9 1v-4m4 4v-8m4 8v-5" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="20" r="2.5" fill="var(--bg)"/>
+    {{ else if eq . "▣" }}
+      <path d="m13 3 7 8 7-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="3" y="10" width="34" height="26" rx="5"/>
+      <path d="M9 18h9m5 0h8M9 23h4m5 0h13M9 28h12m5 0h5" fill="none" stroke="var(--bg)" stroke-width="3"/>
     {{ else }}
       <text x="20" y="30" text-anchor="middle" font-size="30">{{ . }}&#xFE0E;</text>
     {{ end }}

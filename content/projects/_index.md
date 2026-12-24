@@ -10,6 +10,8 @@ params:
       title: "Command line"
     self-hosted:
       title: "Self-hosted"
+    tv:
+      title: "TV"
     games:
       title: "Games"
 ---

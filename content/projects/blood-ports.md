@@ -13,7 +13,7 @@ params:
 
 [Blood](https://blood-lang.org) is a memory-safe language with typed effects and no garbage collector. I've been porting some of my own projects to it.
 
-These are experiments, and I don't publish releases of them. If you want something to use every day, get the normal versions of [Dragoon](/projects/dragoon/), [skbd](/projects/skbd/), [stags](https://github.com/starkwm/stags), [sbar](https://stark.software/sbar), and [Poppet](/projects/poppet/).
+These are experiments, and I don't publish releases of them. If you want something to use every day, get the normal versions of [Dragoon](/projects/dragoon/), [skbd](/projects/skbd/), [stags](https://github.com/starkwm/stags), [sbar](/projects/sbar/), and [Poppet](/projects/poppet/).
 
 ## Dragoon
 
@@ -41,7 +41,7 @@ Like skbd-blood, it has no C sources of its own. It saves where the parked windo
 
 ![sbar-blood banner: a winking red pixel-art bar next to the words SBAR BLOOD](/images/projects/blood-ports/sbar-blood-banner.png)
 
-[sbar-blood](https://github.com/starkwm/sbar-blood) is a smaller version of [sbar](https://stark.software/sbar), my status bar for macOS. It reads the same configuration format, and reports an error for any setting it doesn't support yet.
+[sbar-blood](https://github.com/starkwm/sbar-blood) is a smaller version of [sbar](/projects/sbar/), my status bar for macOS. It reads the same configuration format, and reports an error for any setting it doesn't support yet.
 
 Text, the date and time, the front app, groups, and popups work, along with themes and click actions. The AppKit code is still Objective-C.
 
