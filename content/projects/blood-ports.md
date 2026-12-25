@@ -13,13 +13,19 @@ params:
 
 [Blood](https://blood-lang.org) is a memory-safe language with typed effects and no garbage collector. I've been porting some of my own projects to it.
 
-These are experiments, and I don't publish releases of them. If you want something to use every day, get the normal versions of [Dragoon](/projects/dragoon/), [skbd](/projects/skbd/), [stags](https://github.com/starkwm/stags), [sbar](/projects/sbar/), and [Poppet](/projects/poppet/).
+I don't publish releases of the ports. For everyday use, stick with the original versions.
 
 ## Dragoon
 
 [Dragoon](/projects/dragoon/) is my directory jumper, written in Go. The [Blood port](https://github.com/tombell/dragoon/tree/main/blood) has the same commands and picker, and sits in the same repository as Rust and Zig ports.
 
 With 10,000 directories in its history, the Blood port finds the first match in 3.53 ms, against 6.82 ms for Go. Filtering the open picker is about twice as fast too. Recording a visit is a mixed result, because syncing to disk takes most of the time. The [benchmarks](https://github.com/tombell/dragoon/blob/main/docs/benchmarks.md#blood-results) have the full numbers, measured on an Apple M5.
+
+## Amber
+
+[Amber](https://github.com/tombell/amber) is my Go tool for starting and stopping [Rex](https://www.superlogical.com/rex/) terminal sessions. I describe a project's tabs, pane splits, and startup commands in a YAML file.
+
+The [Blood port](https://github.com/tombell/amber/tree/main/blood) leaves running sessions alone. If I ask it to start three sessions and the third fails, it closes only the ones it just created.
 
 ## skbd-blood
 
@@ -45,11 +51,19 @@ Like skbd-blood, it has no C sources of its own. It saves where the parked windo
 
 Text, the date and time, the front app, groups, and popups work, along with themes and click actions. The AppKit code is still Objective-C.
 
+## sborders-blood
+
+![sborders-blood banner: a winking red pixel-art frame next to the words SBORDERS BLOOD and a highlighted terminal window](/images/projects/blood-ports/sborders-blood-banner.png)
+
+[sborders-blood](https://github.com/starkwm/sborders-blood) is a port of [sborders](https://github.com/starkwm/sborders), my Swift daemon for drawing borders around windows on macOS. The border follows the window as I move it and changes colour when I switch focus.
+
+It reads the same config file and understands the same control socket commands. If I make a mistake while editing the config, it keeps the last working settings.
+
 ## stark-blood
 
 ![stark-blood banner: a winking red pixel-art blob next to the words STARK BLOOD](/images/projects/blood-ports/stark-blood-banner.png)
 
-[stark-blood](https://github.com/starkwm/stark-blood) isn't a port. It's the set of macOS libraries underneath skbd-blood, stags-blood, and sbar-blood, and other Blood programs can use it too.
+[stark-blood](https://github.com/starkwm/stark-blood) isn't a port. It's the set of macOS libraries underneath skbd-blood, stags-blood, sbar-blood, and sborders-blood. Other Blood programs can use it too.
 
 It started with global hotkeys, key names, app changes, and timers. It now also covers windows, displays, Spaces, config files, and control sockets. It includes a fake Mac so tests don't need a real desktop.
 
@@ -67,7 +81,13 @@ Blood's TLS code hasn't been audited, so be careful which API keys you give it.
 
 ## Trying them
 
-You'll need Blood 0.0.20, or 0.0.19 for the Dragoon port. The language changes without backward compatibility, so other versions may not work. skbd-blood, stags-blood, sbar-blood, and stark-blood also need a Mac with Apple silicon.
+Blood is pre-alpha and changes without backward compatibility. The compiler version depends on the project.
+
+- **0.0.19** for Dragoon
+- **0.0.20** for Amber, poppet-blood, and 4ad-blood
+- **0.0.22** for skbd-blood, stags-blood, sbar-blood, sborders-blood, and stark-blood
+
+The StarkWM projects need a Mac with Apple silicon. sbar-blood and sborders-blood require macOS 26 or later.
 
 To build skbd-blood:
 
